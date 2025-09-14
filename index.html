@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gracy Gulati — Portfolio</title>
+  <meta name="description" content="Gracy Gulati — Backend & AI/ML enthusiast. Modern, minimal portfolio for placements." />
+
+  <style>
+    html {
+    scroll-behavior: smooth;
+    }
+    a {
+    text-decoration: none; 
+    color: inherit;      
+    }
+    :root{
+      --bg: #0f1724;
+      --card: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.06);
+      --muted: rgba(255,255,255,0.7);
+      --accent-a: 236, 72, 153; /* pink */
+      --accent-b: 59, 130, 246; /* blue */
+      --glass-border: rgba(255,255,255,0.08);
+      --glass-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      --radius: 14px;
+      --smooth: cubic-bezier(.2,.9,.3,1);
+      --maxw: 1100px;
+    }
+    [data-theme="light"]{
+      --bg: #f6f8fb;
+      --card: rgba(255,255,255,0.7);
+      --glass: rgba(255,255,255,0.6);
+      --muted: rgba(17,24,39,0.8);
+      --glass-border: rgba(17,24,39,0.06);
+      --glass-shadow: 0 10px 30px rgba(14,20,30,0.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(var(--accent-b),0.08), transparent 12%),
+                  radial-gradient(900px 400px at 90% 90%, rgba(var(--accent-a),0.06), transparent 12%),
+                  var(--bg);
+      color: white; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color .4s var(--smooth), color .3s var(--smooth);
+      display:flex; justify-content:center; padding:48px 20px;
+    }
+
+    .wrap{width:100%; max-width:var(--maxw);}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,rgba(var(--accent-a),0.95), rgba(var(--accent-b),0.95));box-shadow:0 6px 18px rgba(8,10,20,0.6)}
+    .logo span{font-size:18px;color:white}
+    .nav{display:flex;gap:12px;align-items:center}
+    .small-btn{padding:8px 12px;border-radius:10px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-weight:600}
+    .small-btn:hover{color:white}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center}
+    .hero-left{padding-right:8px}
+    h1{font-size:2.1rem;margin:0 0 8px 0;line-height:1.02}
+    .tag{color:var(--muted);margin-bottom:18px}
+    .ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:linear-gradient(90deg, rgba(var(--accent-a),0.95), rgba(var(--accent-b),0.95));color:white;padding:12px 16px;border-radius:12px;border:none;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(59,130,246,0.12);transition:transform .25s var(--smooth)}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--muted);font-weight:600}
+    .btn:hover{transform:translateY(-4px)}
+
+    .hero-right{display:grid;place-items:center}
+    .profile{
+      width:320px;height:320px;border-radius:18px;overflow:hidden;position:relative;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(var(--accent-b),0.06), rgba(var(--accent-a),0.06));
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .profile img{width:100%;height:100%;object-fit:cover;display:block}
+    .profile::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(135deg, rgba(var(--accent-a),0.25), rgba(var(--accent-b),0.25));mix-blend-mode:overlay;opacity:.6}
+
+    /* Projects */
+    .section{margin-top:22px}
+    .section h2{margin:0 0 12px 0;font-size:1.15rem}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .case{
+      display:flex;gap:12px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);align-items:center;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);
+    }
+    .case-thumb{width:140px;height:90px;border-radius:8px;flex-shrink:0;overflow:hidden;border:1px solid rgba(255,255,255,0.04)}
+    .case-thumb img{width:100%;height:100%;object-fit:cover}
+    .case-body{flex:1}
+    .case-title{font-weight:700;margin:0}
+    .case-desc{color:var(--muted);font-size:0.95rem;margin:6px 0}
+    .case-meta{display:flex;gap:8px;align-items:center}
+    .pill{padding:6px 8px;border-radius:999px;font-weight:600;border:1px solid rgba(255,255,255,0.04);font-size:0.83rem}
+
+    /* Skills */
+    .skills{display:flex;gap:12px;flex-wrap:wrap}
+    .skill-cat{flex:1;min-width:160px}
+    .skill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .skill{padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);font-weight:600}
+
+    /* About & contact */
+    .about{display:flex;gap:20px;align-items:flex-start}
+    .about p{color:var(--muted);line-height:1.6;margin:0}
+
+    .contact-grid{display:flex;gap:12px;flex-wrap:wrap}
+    .social{display:flex;gap:8px}
+    .social a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);text-decoration:none;color:var(--muted);font-weight:600}
+
+    /* Footer */
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:22px;color:var(--muted);font-size:0.95rem}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .hero-right{justify-self:center}
+      .projects{grid-template-columns:1fr}
+    }
+
+    @media (max-width:520px){
+      body{padding:20px}
+      .profile{width:220px;height:220px}
+      h1{font-size:1.6rem}
+    }
+
+    /* small motion */
+    .fade-up{opacity:0;transform:translateY(10px);animation:fadeUp .6s forwards}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden><span>GG</span></div>
+          <div>
+            <div style="font-weight:800">Gracy Gulati</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:2px">Backend • Full-stack • AI/ML Enthusiast</div>
+          </div>
+        </div>
+        <br>
+        <nav class="nav">
+          <a class="small-btn" href="#projects">Projects</a>
+          <a class="small-btn" href="#contact">Contact</a>
+        </nav>
+      </header>
+      <br>
+      <main>
+        <section class="hero">
+          <div class="hero-left fade-up">
+            <h1>Hi — I'm <span style="background:linear-gradient(90deg,rgba(var(--accent-a),1),rgba(var(--accent-b),1));-webkit-background-clip:text;background-clip:text;color:transparent;">Gracy Gulati</span></h1>
+            <br>
+            <div class="tag">I build elegant & accessible web experiences and ML tools that solve real problems. Seeking off‑campus placement roles (Backend / Full‑Stack / Software developer).</div>
+            <br>
+            <div class="ctas">
+              <div style="display:flex;gap:8px">
+                <a id="resumeDL" class="btn" href="Gracy_Resume.pdf" download>Download Resume</a>
+                </div>
+              <a class="btn secondary" href="#projects">View Projects</a>
+              <a class="btn" href="#contact" style="background:linear-gradient(90deg,rgba(var(--accent-b),0.95), rgba(var(--accent-a),0.95));">Contact</a>
+            </div>
+            <br>
+            <div style="margin-top:20px;color:var(--muted);font-size:0.95rem">
+              <strong>Availability:</strong> Open to internships & full-time roles starting Oct 2025 • <strong>Location:</strong> India
+            </div>
+            <br>
+            <!-- Skills compact -->
+            <div style="margin-top:18px">
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <div class="pill">HTML</div>
+                <div class="pill">CSS</div>
+                <div class="pill">JavaScript</div>
+                <div class="pill">React</div>
+                <div class="pill">Mongodb</div>
+                <div class="pill">Expressjs</div>
+                <div class="pill">Nodejs</div>
+                <div class="pill">SQL</div>
+                <div class="pill">Mysql</div>
+                <div class="pill">Java</div>
+                <div class="pill">C/C++</div>
+                <div class="pill">Python</div>
+                <div class="pill">Pandas</div>
+                <div class="pill">Machine learning</div>
+                <div class="pill">Cloud Computing</div>
+                <div class="pill">Linux</div>
+                <div class="pill">Restful APIs</div>
+                <div class="pill">Object-oriented Programming</div>
+                <div class="pill">Git/GitHub</div>
+                <div class="pill">Operating systems</div>
+                <div class="pill">Database management system</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-right fade-up">
+            <div class="profile" role="img" aria-label="Profile photo">
+              <img src="pfp.jpeg" alt="Profile photo">
+            </div>
+          </div>
+        </section>
+        <br>
+        <!-- Projects -->
+        <section id="projects" class="section">
+          <h1>Projects</h1> <br>
+          <div class="projects">
+            <article class="case" tabindex="0">
+              <div class="case-body">
+                <h3 class="case-title">GuardianX — Women Safety and Eldery Care</h3>
+                <div class="case-desc">Safety and health support platform for women and the elderly with user authentication, Emergency contact management and Location Sharing, incident reporting, SOS alerts, reminders and health tracking.</div>
+                <div class="case-meta">
+                  <div class="pill">React</div>
+                  <div class="pill">Node</div>
+                  <div class="pill">Express</div>
+                  <div class="pill">Mongodb</div>
+                  <div style="margin-left:auto;display:flex;gap:8px">
+                    <a class="small-btn" href="https://github.com/gunn333/GuardianX" target="_blank">GitHub</a> 
+                    <a class="small-btn" href="https://guardian-x.vercel.app" target="_blank">Live</a>
+
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="case" tabindex="0">
+              <div class="case-body">
+                <h3 class="case-title">NeuroVision — Forecasting Health on the spectrum</h3>
+                <div class="case-desc">AI/ML based health prediction website for neurological diseases like stroke, autism, parkinsons, covid-19, diabetes, anemia and lung cancer using real datasets and advanced algorithms for accurate predictions.</div>
+                <div class="case-meta">
+                  <div class="pill">Python</div>
+                  <div class="pill">scikit-learn</div>
+                  <div class="pill">pandas</div>
+                  <div class="pill">Matplotlib</div>
+                  <div style="margin-left:auto;display:flex;gap:8px">
+                    <a class="small-btn" href="https://github.com/gracygulati7/NeuroVision" target="_blank">GitHub</a>
+                    <a class="small-btn" href="https://multiple-disease-prediction-apse-aiml.streamlit.app/" target="_blank">Demo</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="case" tabindex="0">
+              <div class="case-body">
+                <h3 class="case-title">LunaWellness —  Syncing Health, Harmony, and Hormones</h3>
+                <div class="case-desc">Menstrual wellness website with AI-based period prediction, quizzes, diet and stress recommendations, do's and dont's during periods, educational tools to raise awareness, myths/facts busting and product reviews.</div>
+                <div class="case-meta">
+                  <div class="pill">Html</div>
+                  <div class="pill">CSS</div>
+                  <div class="pill">JavaScript</div>
+                  <div class="pill">Machine Learning</div>
+                  <div style="margin-left:auto;display:flex;gap:8px">
+                    <a class="small-btn" href="https://github.com/gracygulati7/LunaWellness" target="_blank">GitHub</a>
+                    <a class="small-btn" href="https://gracygulati7.github.io/LunaWellness/" target="_blank">Live</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="case" tabindex="0">
+              <div class="case-body">
+                <h3 class="case-title">CoCode — Online Code Editor</h3>
+                <div class="case-desc">Collaborative real-time code editor with room-based access and synchronized code sharing. Implemented WebSocket communication for live collaboration with a React-based interface.</div>
+                <div class="case-meta">
+                  <div class="pill">React</div>
+                  <div class="pill">Nodejs</div>
+                  <div class="pill">Websockets</div>
+                  <div class="pill">Expressjs</div>
+                  <div style="margin-left:auto;display:flex;gap:8px">
+                    <a class="small-btn" href="https://github.com/" target="_blank">GitHub</a>
+                    <a class="small-btn" href="#" target="_blank">Demo</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+        <br>
+        <!-- Skills -->
+        <section class="section">
+        <h1>Skills</h1> <br>
+        <div class="skills" style="display:flex; flex-wrap:wrap; gap:12px; margin-top:8px;">
+        <div class="skill">Java</div>
+        <div class="skill">C/C++</div>
+        <div class="skill">Python</div>
+        <div class="skill">Pandas</div>
+        <div class="skill">Machine Learning</div>
+        <div class="skill">Data Structures & Algorithms</div>
+        <div class="skill">Object-oriented Programming</div>
+        <div class="skill">Cloud Computing</div>
+        <div class="skill">Matplotlib</div>
+        <div class="skill">Database Management Systems</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">HTML & CSS</div>
+        <div class="skill">React</div>
+        <div class="skill">Node.js</div>
+        <div class="skill">Express.js</div>
+        <div class="skill">MongoDB</div>
+        <div class="skill">MySQL</div>
+        <div class="skill">RESTful APIs</div>
+        <div class="skill">Git & GitHub</div>
+        <div class="skill">Linux</div>
+        <div class="skill">SQL</div>
+        <div class="skill">scikit-learn</div>
+        <div class="skill">Pandas</div>
+        <div class="skill">Git/Github</div>
+        <div class="skill">Operating Systems</div>
+        </div>
+        </section>
+
+        <br>
+        <!-- About -->
+        <section class="section about">
+          <div style="flex:1">
+            <h1>About Me</h1> <br>
+            <p>
+              I'm a curious and driven final year Computer Science student with a passion for coding and hands-on experience in full-stack development. Focused on building efficient and user-friendly tech solutions while continuously improving through real-world problem solving and clean code practices.
+            </p>
+          </div>
+        </section>
+        <br>
+        <!-- Contact & Resume -->
+        <section id="contact" class="section">
+          <h1>Contact</h1> <br>
+          <div class="contact-grid">
+            <div style="flex:1;min-width:260px">
+              <h2 style="margin:0 0 8px 0">Get in touch</h2>
+              <form id="contactForm" class="card" style="padding:12px;background:transparent;border:none;">
+                <label style="font-weight:700;font-size:13px">Name</label>
+                <input required name="name" placeholder="Your name" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);margin-top:8px;background:transparent;color:inherit">
+                <label style="font-weight:700;font-size:13px;margin-top:10px">Email</label>
+                <input required name="email" type="email" placeholder="you@email.com" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);margin-top:8px;background:transparent;color:inherit">
+                <label style="font-weight:700;font-size:13px;margin-top:10px">Message</label>
+                <textarea required name="message" placeholder="Hi Gracy — I'd love to talk about..." rows="4" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);margin-top:8px;background:transparent;color:inherit"></textarea>
+                <div style="display:flex;gap:8px;margin-top:12px">
+                  <button class="btn" type="submit">Send message</button>
+                  <button class="btn secondary" type="button" onclick="prefill()">Prefill demo</button>
+                </div>
+                <div id="contactStatus" style="margin-top:10px;color:var(--muted)"></div>
+              </form>
+            </div>
+
+            <div style="width:280px">
+              <h3 style="margin:0 0 8px 0">Social</h3>
+              <div class="social">
+                <a href="https://www.linkedin.com/in/gracy-gulati-956061292/" target="_blank">LinkedIn</a>
+                <a href="https://github.com/gracygulati7" target="_blank">GitHub</a>
+                <a href="mailto:gracy331.be22@chitkara.edu.in">Email</a>
+              </div>
+
+              <h3 style="margin-top:16px;margin-bottom:8px">Resume</h3>
+              <div style="display:flex;gap:8px">
+                <a id="resumeDL" class="btn" href="Gracy_Resume.pdf" download>Download Resume</a>
+                </div>
+
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+  </div>
+
+  
+  <script>
+    // Resume actions
+    const downloadBtn = document.getElementById('downloadResume');
+    const resumeDL = document.getElementById('resumeDL');
+
+    downloadBtn.addEventListener('click', () => resumeDL.click());
+
+    function openModal() {
+    const modal = document.getElementById('modal');
+    const frame = document.getElementById('resumeFrame');
+    frame.src = "Gracy_Resume.pdf";  // path to your PDF
+    modal.classList.add('open');
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('modal');
+    const frame = document.getElementById('resumeFrame');
+    modal.classList.remove('open');
+    frame.src = ""; // reset iframe
+  }
+
+  // Attach event listeners AFTER functions are defined
+  document.querySelector('#modal .small-btn').addEventListener('click', closeModal);
+
+  // Optional: download button
+  document.getElementById('downloadResume').addEventListener('click', () => {
+    document.getElementById('resumeDL').click();
+  });
+
+    // Contact form: dummy backend integration
+    document.getElementById('contactForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const el = e.target;
+      const status = document.getElementById('contactStatus');
+      status.textContent = 'Sending message — demo mode...';
+      const data = {
+        name: el.name.value, email: el.email.value, message: el.message.value
+      };
+      // Dummy wait to simulate network
+      await new Promise(r=>setTimeout(r,800));
+      // Show success — replace with real endpoint later
+      status.textContent = "Thanks — message received (demo). I'll respond on email soon.";
+      el.reset();
+    });
+    function prefill(){
+      const f = document.getElementById('contactForm');
+      f.name.value = 'Recruiter Demo';
+      f.email.value = 'recruiter@example.com';
+      f.message.value = 'Hi Gracy, impressed by your portfolio. Can we schedule a short call?';
+    }
+
+    // Simple case study overlay (demo) — expands into modal-like detail
+    function openCase(e,id){
+      e.preventDefault();
+      const titles = ['GuardianX — Women Safety Platform','NeuroVision — Health Forecasting with ML'];
+      const bodies = [
+        '<p><strong>Context:</strong> Built during a 48-hour hackathon to provide low-latency safety alerts and accessible UI for quick interactions.</p><p><strong>Role:</strong> Lead frontend & integration — React, Socket.io, Node, Postgres. Implemented progressive enhancement for offline/slow networks.</p><p><strong>Impact:</strong> Reduced alert response time and improved accessibility (WCAG AA) across devices.</p>',
+        '<p><strong>Context:</strong> Research & engineering effort to produce explainable ML predictions for multiple health conditions.</p><p><strong>Role:</strong> Data preprocessing, model selection, evaluation & deployment. Focused on interpretable features and clinician-friendly dashboard.</p><p><strong>Impact:</strong> Achieved meaningful F1 improvements and built a lightweight dashboard for visualizing predictions.</p>'
+      ];
+
+      // Build quick overlay
+      const overlay = document.createElement('div');
+      overlay.style.position='fixed';overlay.style.inset=0;overlay.style.background='rgba(2,6,23,0.6)';overlay.style.display='grid';overlay.style.placeItems='center';overlay.style.zIndex=80;
+      const card = document.createElement('div');card.style.width='90%';card.style.maxWidth='820px';card.style.padding='18px';card.style.borderRadius='12px';card.style.background= 'linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))';card.style.color='inherit';
+      card.innerHTML = `<div style="display:flex;gap:8px;align-items:center"><h3 style="margin:0">${titles[id-1]}</h3><button style="margin-left:auto" class="small-btn">Close</button></div><div style="margin-top:8px;color:var(--muted)">${bodies[id-1]}</div><div style=\"margin-top:12px;display:flex;gap:8px\"><a class=\"btn\" href=\"#\">View repo</a><a class=\"btn secondary\" href=\"#\">Live demo</a></div>`;
+      overlay.appendChild(card);
+      overlay.querySelector('button').addEventListener('click', ()=> overlay.remove());
+      overlay.addEventListener('click',(ev)=>{ if(ev.target===overlay) overlay.remove() });
+      document.body.appendChild(overlay);
+    }
+
+    // tiny fade-in on load
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.querySelectorAll('.fade-up').forEach((el,i)=>{ el.style.animationDelay=`${i*90}ms`; });
+    });
+
+  </script>
+</body>
+</html>
